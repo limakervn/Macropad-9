@@ -1,0 +1,7 @@
+include:
+  - board: nice_nano_v2
+    shield: macropad9_1e
+    artifact-name: macropad9-1-encoder
+  - board: nice_nano_v2
+    shield: macropad9_2e
+    artifact-name: macropad9-2-encoders

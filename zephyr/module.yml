@@ -1,0 +1,5 @@
+name: macropad9
+build:
+  cmake: .
+  settings:
+    board_root: .

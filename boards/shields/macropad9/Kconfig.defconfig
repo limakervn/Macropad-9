@@ -1,0 +1,6 @@
+if SHIELD_MACROPAD9_1E || SHIELD_MACROPAD9_2E
+
+config ZMK_KEYBOARD_NAME
+    default "Macropad 9"
+
+endif

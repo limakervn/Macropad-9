@@ -1,0 +1,5 @@
+config SHIELD_MACROPAD9_1E
+    def_bool $(shields_list_contains,macropad9_1e)
+
+config SHIELD_MACROPAD9_2E
+    def_bool $(shields_list_contains,macropad9_2e)

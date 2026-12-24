@@ -1,0 +1,4 @@
+#include "matrix.dtsi"
+
+&enc2 { status = "okay"; };
+&sensors { sensors = <&enc1 &enc2>; };

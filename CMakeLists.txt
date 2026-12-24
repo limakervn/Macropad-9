@@ -1,0 +1,3 @@
+if(CONFIG_SHIELD_MACROPAD9_1E OR CONFIG_SHIELD_MACROPAD9_2E)
+  target_sources(app PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src/per_key.c)
+endif()
