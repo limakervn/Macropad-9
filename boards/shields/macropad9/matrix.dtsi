@@ -7,13 +7,7 @@
 / {
     chosen {
         zmk,physical-layout = &physical;
-        zmk,underglow = &key_lights;
-    };
-
-    key_lights: key-lights {
-        compatible = "macropad,key-lights";
-        chain-length = <KEY_LED_COUNT>;
-        strip = <&pixels>;
+        zmk,underglow = &pixels;
     };
 
     physical: physical-layout {

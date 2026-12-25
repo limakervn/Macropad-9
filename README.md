@@ -23,11 +23,11 @@ Mỗi ô sử dụng một diode 1N4148 riêng. Đấu **cột → switch → an
 
 Nối chân chung C của phần xoay mỗi EC11 xuống GND. Hai đầu A/B dùng điện trở kéo lên nội. Nếu chiều xoay bị ngược, đổi A và B. Mặc định giả định 20 khấc/vòng, 80 chuyển mức/vòng. Chỉnh `steps` và `triggers-per-rotation` trong `matrix.dtsi` nếu encoder có thông số khác. [Pinout nice!nano](https://nicekeyboards.com/docs/nice-nano/pinout-schematic/) · [Encoder ZMK](https://zmk.dev/docs/hardware-integration/encoders)
 
-## LED từng phím
+## Dải LED RGB
 
 Đấu D1 vào DIN của K1, rồi nối DOUT của mỗi LED vào DIN của LED kế tiếp theo thứ tự K1 → K2 → … → K9, kể cả đoạn K3 → K4. Mỗi LED nhận nguồn và GND song song, có chung GND với bo. Chọn nguồn theo điện áp và dòng định mức của LED. Nếu dùng dải 5 V, dùng bộ chuyển mức logic 3,3 V sang 5 V phù hợp với WS2812B trên đường DIN. Để dùng RGB khi kết nối BLE chạy pin, đường nguồn LED phải hoạt động cả khi rút USB.
 
-Dải LED có bốn hiệu ứng gốc của ZMK gồm màu tĩnh, thở, cả dải chuyển màu và cầu vồng chạy dọc từng LED. Khi RGB bật, mỗi phím đang giữ phủ một màu riêng lên hiệu ứng, kể cả khi giữ đồng thời nhiều phím. Màu nhấn nằm trong bảng `tints` của `src/per_key.c`. Mặc định là cầu vồng chạy, có giới hạn sáng 50% và tự tắt LED khi bàn phím nhàn rỗi. [Cấu hình RGB ZMK](https://zmk.dev/docs/config/lighting)
+Dải LED có bốn hiệu ứng gốc của ZMK gồm màu tĩnh, thở, cả dải chuyển màu và cầu vồng chạy dọc từng LED. Mặc định là cầu vồng chạy, có giới hạn sáng 50% và tự tắt LED khi bàn phím nhàn rỗi. [Cấu hình RGB ZMK](https://zmk.dev/docs/config/lighting)
 
 ## Build và nạp
 
@@ -84,4 +84,4 @@ Hai bản dùng cùng pinout. Bản 1 encoder dùng **10 GPIO** (7 ma trận + 2
 
 Nếu đang làm PCB, đưa R1–R4, C1–C3, D19/A1, D20/A2, GND, nguồn LED và DOUT của K9 ra pad mở rộng. Để thêm một phím trên bản 2 encoder, dùng ngay R4/C3. Để thêm bốn vị trí nữa, nối D19 làm C4 và dùng lại R1–R4. Với D20 làm C5, ma trận 4×5 chứa 18 switch và 2 nút encoder.
 
-Trong `boards/shields/macropad9/matrix.dtsi`, thêm GPIO cột khi cần, cập nhật `columns` và thêm tọa độ `RC(hàng,cột)` tính từ 0. Cập nhật `keys` của layout Studio và binding của cả bốn lớp theo đúng thứ tự của `map`. Nếu thêm LED, đặt các switch có LED lên đầu `map` theo thứ tự dây DIN, rồi mới đến các nút encoder và các phím không có LED. Tăng `KEY_LED_COUNT` lên bằng tổng số LED. Bảng `tints` tự lặp nếu chuỗi dài hơn chín LED. Build lại sau khi chỉnh.
+Trong `boards/shields/macropad9/matrix.dtsi`, thêm GPIO cột khi cần, cập nhật `columns` và thêm tọa độ `RC(hàng,cột)` tính từ 0. Cập nhật `keys` của layout Studio và binding của cả bốn lớp theo đúng thứ tự của `map`. Nếu nối thêm LED, cập nhật `KEY_LED_COUNT` bằng tổng số LED trong chuỗi. Build lại sau khi chỉnh.
