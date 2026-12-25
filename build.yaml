@@ -1,10 +1,9 @@
 include:
   - board: nice_nano_v2
     shield: macropad9_1e
-    artifact-name: macropad9-1-encoder
+    snippet: studio-rpc-usb-uart
+    artifact-name: macropad9-studio-1e
   - board: nice_nano_v2
     shield: macropad9_2e
-    artifact-name: macropad9-2-encoders
-  - board: nice_nano_v2
-    shield: settings_reset
-    artifact-name: settings_reset
+    snippet: studio-rpc-usb-uart
+    artifact-name: macropad9-studio-2e

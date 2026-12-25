@@ -1,3 +1,4 @@
+#define ENCODER_COUNT 2
 #include "matrix.dtsi"
 
 &enc2 { status = "okay"; };

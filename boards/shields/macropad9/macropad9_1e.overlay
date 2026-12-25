@@ -1,1 +1,2 @@
+#define ENCODER_COUNT 1
 #include "matrix.dtsi"
